@@ -139,7 +139,7 @@ jobs:
           GBP_OAUTH_JSON: ${{ secrets.GBP_OAUTH_JSON }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || vars.TELEGRAM_CHAT_ID }}
           AHREFS_TARGET: ${{ vars.AHREFS_TARGET }}
           AHREFS_PROJECT_ID: ${{ vars.AHREFS_PROJECT_ID }}
           OMNISEND_CURRENCY: ${{ vars.OMNISEND_CURRENCY }}
