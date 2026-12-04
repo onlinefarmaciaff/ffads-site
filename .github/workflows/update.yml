@@ -42,7 +42,7 @@ jobs:
       # Код сборщика — закреплённый коммит, а не ветка: изменения в репозитории кода попадают
       # на дашборд только после замены этого SHA (отдельный PR в ffads-site). Полный SHA —
       # dashboard_marketing → Commits → копировать у нужного коммита ветки main.
-      CODE_SHA: 5b914656a24ed8140c4073c2ad52365f188e941e
+      CODE_SHA: a93fd33385483eb5860741f09fabe722a1ea597b
     steps:
       - name: Код сборщика (приватный репозиторий, только чтение)
         env:
@@ -138,6 +138,8 @@ jobs:
           AHREFS_API_KEY: ${{ secrets.AHREFS_API_KEY }}
           GBP_OAUTH_JSON: ${{ secrets.GBP_OAUTH_JSON }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           AHREFS_TARGET: ${{ vars.AHREFS_TARGET }}
           AHREFS_PROJECT_ID: ${{ vars.AHREFS_PROJECT_ID }}
           OMNISEND_CURRENCY: ${{ vars.OMNISEND_CURRENCY }}
@@ -188,6 +190,7 @@ jobs:
           write ahrefs_api_key "$AHREFS_API_KEY"
           write gbp_oauth.json "$GBP_OAUTH_JSON"
           write onesignal_api_key "$ONESIGNAL_API_KEY"
+          write telegram_bot_token "$TELEGRAM_BOT_TOKEN"
           node code/collector/src/site/build.js --state out/state/history.enc --out out --event "$GITHUB_EVENT_NAME" $HISTORY_FLAG \
             | tee "$RUNNER_TEMP/build.log"
           rm -rf "$SECRETS_DIR"
