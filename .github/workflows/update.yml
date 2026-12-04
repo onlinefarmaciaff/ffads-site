@@ -42,7 +42,7 @@ jobs:
       # Код сборщика — закреплённый коммит, а не ветка: изменения в репозитории кода попадают
       # на дашборд только после замены этого SHA (отдельный PR в ffads-site). Полный SHA —
       # dashboard_marketing → Commits → копировать у нужного коммита ветки main.
-      CODE_SHA: a93fd33385483eb5860741f09fabe722a1ea597b
+      CODE_SHA: 4dd97f02180dc23ff3a9fcef913904b217993314
     steps:
       - name: Код сборщика (приватный репозиторий, только чтение)
         env:
@@ -139,7 +139,7 @@ jobs:
           GBP_OAUTH_JSON: ${{ secrets.GBP_OAUTH_JSON }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || vars.TELEGRAM_CHAT_ID }}
           AHREFS_TARGET: ${{ vars.AHREFS_TARGET }}
           AHREFS_PROJECT_ID: ${{ vars.AHREFS_PROJECT_ID }}
           OMNISEND_CURRENCY: ${{ vars.OMNISEND_CURRENCY }}
